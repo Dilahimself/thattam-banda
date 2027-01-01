@@ -20,13 +20,22 @@ python3 -m http.server 8000
 ## ගොනු
 - `index.html`: තිරය සහ මෙනු
 - `data.js`: කතාව, දෙබස්, තැන්, රස්සා
-- `world.js`: නගරය, මිනිස්සු, වාහන
-- `light.js`: හිරු කිරණ, දිලිසීම, මෘදු සෙවණැලි
+- `world.js`: නගරය, ගස්, වාහන
+- `land.js`, `height.png`: උස් පහත් බිම
+- `people.js`, `people.bin`, `people.webp`: මිනිස්සු, ඇඳුම්, චලන
+- `animals.js`, `animals.json`: බල්ලෝ, පූසෝ, රිළවු, හරක්, කුරුල්ලෝ
+- `life.js`: පාර අයිනේ කඩ, බස් නැවතුම්, විදුලි රැහැන්, කොඩි
+- `sound.js`, `audio/`: හඬ කැවීම, එන්ජින්, සත්තු ශබ්ද
+- `light.js`: හිරු කිරණ, දුර බොඳ වීම (depth of field), දිලිසීම, මෘදු සෙවණැලි
 - `game.js`: පාලනය, මෙහෙයුම්, කාලගුණය, ශබ්දය
 - `*.json`: සිතියම් දත්ත
 
 ## බලපත්‍ර
 - සිතියම් දත්ත: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright)
+- බිමේ උස: NASA SRTM දත්ත (Terrain Tiles / Skadi හරහා). දැනෙන්න 2.2 ගුණයක් උස් කරලා; කුඩා රැළි ටිකක් එකතු කරලා
+- මිනිස් හැඩ, සම, කොණ්ඩ, ඇඳුම්: [MakeHuman](http://www.makehumancommunity.org) (CC0), මේ ගේම් එකට වෙනස් කරලා
+- හඬ සහ ශබ්ද: ElevenLabs AI
+- කඩ, බස් නැවතුම්, කොඩි, සත්තු ගේම් එකෙන් එකතු කරපුවා; සිතියමේ නෑ
 - [three.js](https://threejs.org) 0.160.0 (MIT), CDN එකෙන්
 - අකුරු: Gemunu Libre, Yaldevi (Google Fonts)
 
