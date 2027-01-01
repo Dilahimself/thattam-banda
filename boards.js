@@ -49,7 +49,7 @@ function shopBoard(p) {
   }));
   return { m: MT({ map: t, roughness: st === 'tin' || st === 'office' ? .75 : .42, emissive: '#fff', emissiveMap: t, emissiveIntensity: glow }), st };
 }
-const edgeM = { light: MT({ color: '#a9adb0', roughness: .4, metalness: .4 }), flex: MT({ color: '#3b3d40', roughness: .7 }) }, bare = m => m.geometry === CYL || m.geometry === BOX;
+const edgeM = { light: MT({ color: '#a9adb0', roughness: .4, metalness: .4 }), flex: MT({ color: '#3b3d40', roughness: .7 }) }, bare = m => m.geometry === CYL || m.geometry === BOX || m.isInstancedMesh;
 const slab = (w, h, d, x, y, z, a, m) => { const q = new T.Mesh(BOX, m); q.scale.set(w, h, d); q.position.set(x, y, z); q.rotation.y = a; q.castShadow = true; return q; };
 function placeBoard(ch, p) {
   const { m: mat, st } = shopBoard(p), e = edgeM[st === 'light' || st === 'bank' ? 'light' : 'flex'], deep = st === 'light' || st === 'bank' ? .2 : .07, w1 = p.f ? p.f.w : p.k === 'worship' || p.k === 'see' ? 2.6 : 3.2, h1 = w1 * .266, m = new T.Mesh(new T.PlaneGeometry(w1, h1), mat); ch.signs.push(m); ch.g.add(m);

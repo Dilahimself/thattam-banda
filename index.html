@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="si"><head><meta charset="utf-8">
 <title>තට්ටම් බණ්ඩා</title>
-<meta name="claude:search" content="A funny 3D third-person open world game in Sinhala, set on the real streets, lakes and houses of Anuradhapura, Sri Lanka. Walk, run, swim, drive three-wheelers, buses and bikes, do jobs, super jump and glide over rooftops, and play a fully voiced twenty-part comedy thriller where everyone has a big backside. Original Sinhala baila songs on the vehicle radio, dark comedy and adult jokes, real place names on Sri Lankan style shop boards. Village fun: ride a water buffalo, chase the choon paan bread tuk, falling coconuts, kites, lotus lakes, tree planting. Hilly land, sarees and sarongs, stalls, street dogs, cats, monkeys and birds. GTA-like superhero city sandbox.">
+<meta name="claude:search" content="A funny 3D third-person open world game in Sinhala, set on the real streets, lakes and houses of Anuradhapura, Sri Lanka. Walk, run, swim, drive three-wheelers, buses and bikes, do jobs, super jump and glide over rooftops, and play a fully voiced twenty-part comedy thriller where everyone has a big backside. Original Sinhala baila songs on the vehicle radio, dark comedy and adult jokes, real place names on Sri Lankan style shop boards. Highlands, lowlands, granite hills, paddy plains and a geography field trip in Sinhala. Village fun: ride a water buffalo, chase the choon paan bread tuk, falling coconuts, kites, lotus lakes, tree planting. Hilly land, sarees and sarongs, stalls, street dogs, cats, monkeys and birds. GTA-like superhero city sandbox.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Anton&family=Gemunu+Libre:wght@500;800&family=Noto+Sans+Tamil:wght@700&family=Stick+No+Bills:wght@800&family=Yaldevi:wght@500;700&display=swap">
 <style>
@@ -31,6 +31,7 @@ h1,h2,.d{font-family:"Gemunu Libre","Yaldevi","Noto Sans Sinhala",sans-serif;fon
 <style>
 .hud{position:absolute;z-index:3;pointer-events:none}
 #mm{left:12px;top:12px;width:170px;height:170px;border-radius:50%;border:4px solid var(--k);background:#dfe3c8}
+#alt{left:12px;top:150px;width:170px;text-align:center;font-size:13px;font-weight:700;color:#fff;text-shadow:0 0 4px #000,0 0 4px #000,0 2px 2px #000}
 #street{left:12px;top:188px;max-width:210px;font-size:16px;color:#fff;text-shadow:0 0 4px #000,0 2px 2px #000}
 #street small{display:block;font:500 13px/1.2 system-ui,sans-serif}
 #stat{right:12px;top:12px;text-align:end;color:#fff;text-shadow:0 2px 0 #000,0 0 5px #000}#money{font-size:38px;color:#b8ff6a}#stars{font-size:28px;letter-spacing:2px;color:#ffffff66}#stars b{color:var(--y)}
@@ -56,10 +57,10 @@ h1,h2,.d{font-family:"Gemunu Libre","Yaldevi","Noto Sans Sinhala",sans-serif;fon
 input[type=range]{width:100%;height:40px;accent-color:#d3202b}
 @media(min-width:701px){.t #tip{max-width:calc(100% - 490px);font-size:14px}}
 .t #kmh{right:auto;left:170px;bottom:14px;font-size:34px}
-@media(max-width:700px){#mm{width:112px;height:112px}#street{top:128px;font-size:14px;max-width:130px}#goal{width:auto;left:132px;right:126px;transform:none;font-size:13px;line-height:1.35;padding:5px 8px}#money{font-size:26px}#stars{font-size:19px}.bar{width:96px}#top{top:98px;gap:5px}#top button{min-width:42px;padding:2px 6px;font-size:13px}.t #tip{bottom:auto;top:215px;width:max-content;font-size:14px}.t #big{top:38%}.t #kmh{left:auto;right:16px;bottom:auto;top:160px;font-size:30px}#say p{font-size:17px}}
+@media(max-width:700px){#mm{width:112px;height:112px}#alt{top:96px;width:112px;font-size:11px}#street{top:128px;font-size:14px;max-width:130px}#goal{width:auto;left:132px;right:126px;transform:none;font-size:13px;line-height:1.35;padding:5px 8px}#money{font-size:26px}#stars{font-size:19px}.bar{width:96px}#top{top:98px;gap:5px}#top button{min-width:42px;padding:2px 6px;font-size:13px}.t #tip{bottom:auto;top:215px;width:max-content;font-size:14px}.t #big{top:38%}.t #kmh{left:auto;right:16px;bottom:auto;top:160px;font-size:30px}#say p{font-size:17px}}
 </style>
 <div id="ui" hidden>
-<canvas id="mm" class="hud" width="340" height="340"></canvas><div id="street" class="hud d"></div>
+<canvas id="mm" class="hud" width="340" height="340"></canvas><div id="street" class="hud d"></div><div id="alt" class="hud"></div>
 <div id="stat" class="hud"><div id="money" class="d"></div><div class="bar" id="hp"><i></i></div><div class="bar" id="st"><i></i></div><div class="bar" id="gs"><i></i></div></div>
 <div id="top" class="hud"><button id="bp">ෆෝන්</button><button id="bm">සිතියම</button><button id="bo">සැකසුම්</button></div>
 <div id="goal" class="hud"></div><div id="big" class="hud d"></div><div id="bub" class="hud" style="inset:0"></div><div id="tip" class="hud" hidden></div><div id="chg" class="hud" hidden><i></i></div><div id="kmh" class="hud d" hidden></div>
@@ -67,7 +68,7 @@ input[type=range]{width:100%;height:40px;accent-color:#d3202b}
 <div id="say" hidden><canvas width="168" height="168"></canvas><h2></h2><p></p><div class="row"></div></div>
 <div id="phone" class="win" hidden><div><h2>ෆෝන් එක</h2><div id="pl"></div><button data-x>වහන්න</button></div></div>
 <div id="mapw" class="win" hidden><div><h2>අනුරාධපුර සිතියම</h2><canvas id="mapc" width="1200" height="1100"></canvas><div class="row" style="margin:8px 0"><button id="mzi" aria-label="ළං කරන්න">+</button><button id="mzo" aria-label="ඈත් කරන්න">−</button><button id="mza">මුළු නගරය</button></div><p style="margin:6px 0">ඇදලා බලන්න. තැනක් එබුවම බස් එකෙන් එතනට: රු. 50යි.</p><button data-x>වහන්න</button></div></div>
-<div id="pm" class="win" hidden><div><h2>සැකසුම්</h2><label for="bs">තට්ටම් ප්‍රමාණය</label><input type="range" id="bs" min="0.4" max="2.4" step="0.1" value="1.4"><div class="row"><button class="rude"></button><button id="snd">ශබ්දය: ඔන්</button><button id="gfx">ගුණත්වය: ඉහළ</button></div><p id="k2"></p><p style="font-size:14px">සිතියම © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. කතාවේ චරිත සහ සිද්ධි සියල්ල මනඃකල්පිතයි. බෝඩ් වල නම් සිතියමෙන් ගත්තේ; ඒ ආයතන මේ ගේම් එකට සම්බන්ධ නෑ. බිමේ උස් පහත් SRTM චන්ද්‍රිකා දත්ත වලින් (දෙගුණයකටත් වඩා උස් කරලා). මිනිස්සුන්ගේ හැඩ <a href="http://www.makehumancommunity.org">MakeHuman</a> (CC0). හඬ සහ සින්දු ElevenLabs AI: සින්දු හතරම මේ ගේම් එකට අලුතෙන් හැදුවේ. බෝඩ් වල පාට සහ පින්තූර අපේ, ලාංඡන නෙවෙයි. ලොකු දැන්වීම් බොරු. පාර අයිනේ කඩ, සත්තු, කොඩි, සරුංගල්, ඔරු ගේම් එකෙන් එකතු කරපුවා. චූන් පාන් තනුව: බීතෝවන්, Für Elise.</p><button data-x>සෙල්ලමට ආපහු</button></div></div>
+<div id="pm" class="win" hidden><div><h2>සැකසුම්</h2><label for="bs">තට්ටම් ප්‍රමාණය</label><input type="range" id="bs" min="0.4" max="2.4" step="0.1" value="1.4"><div class="row"><button class="rude"></button><button id="snd">ශබ්දය: ඔන්</button><button id="gfx">ගුණත්වය: ඉහළ</button></div><p id="k2"></p><p style="font-size:14px">සිතියම © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. කතාවේ චරිත සහ සිද්ධි සියල්ල මනඃකල්පිතයි. බෝඩ් වල නම් සිතියමෙන් ගත්තේ; ඒ ආයතන මේ ගේම් එකට සම්බන්ධ නෑ. බිමේ උස් පහත් SRTM චන්ද්‍රිකා දත්ත වලින් (දෙගුණයකටත් වඩා උස් කරලා). නගරය ඇතුළේ කඳු සහ වටේ කඳුකරය ගේම් එකට හැදුවේ. මිනිස්සුන්ගේ හැඩ <a href="http://www.makehumancommunity.org">MakeHuman</a> (CC0). හඬ සහ සින්දු ElevenLabs AI: සින්දු හතරම මේ ගේම් එකට අලුතෙන් හැදුවේ. බෝඩ් වල පාට සහ පින්තූර අපේ, ලාංඡන නෙවෙයි. ලොකු දැන්වීම් බොරු. පාර අයිනේ කඩ, සත්තු, කොඩි, සරුංගල්, ඔරු ගේම් එකෙන් එකතු කරපුවා. චූන් පාන් තනුව: බීතෝවන්, Für Elise.</p><button data-x>සෙල්ලමට ආපහු</button></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="data.js"></script>
@@ -78,6 +79,7 @@ input[type=range]{width:100%;height:40px;accent-color:#d3202b}
 <script src="animals.js"></script>
 <script src="life.js"></script>
 <script src="boards.js"></script>
+<script src="terrain.js"></script>
 <script src="village.js"></script>
 <script src="light.js"></script>
 <script src="sound.js"></script>
