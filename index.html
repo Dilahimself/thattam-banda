@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="si"><head><meta charset="utf-8">
 <title>තට්ටම් බණ්ඩා</title>
-<meta name="claude:search" content="A funny 3D third-person open world game in Sinhala, set on the real streets, lakes and houses of Anuradhapura, Sri Lanka. Walk, run, swim, drive three-wheelers, buses and bikes, do jobs, super jump and glide over rooftops, and play a fully voiced twenty-part comedy thriller where everyone has a big backside. Hilly land, sarees and sarongs, stalls, street dogs, cats, monkeys and birds. GTA-like superhero city sandbox.">
+<meta name="claude:search" content="A funny 3D third-person open world game in Sinhala, set on the real streets, lakes and houses of Anuradhapura, Sri Lanka. Walk, run, swim, drive three-wheelers, buses and bikes, do jobs, super jump and glide over rooftops, and play a fully voiced twenty-part comedy thriller where everyone has a big backside. Original Sinhala baila songs on the vehicle radio, dark comedy and adult jokes, real place names on Sri Lankan style shop boards. Hilly land, sarees and sarongs, stalls, street dogs, cats, monkeys and birds. GTA-like superhero city sandbox.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gemunu+Libre:wght@500;800&family=Yaldevi:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@800&family=Anton&family=Gemunu+Libre:wght@500;800&family=Noto+Sans+Tamil:wght@700&family=Stick+No+Bills:wght@800&family=Yaldevi:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light;--y:#ffc400;--r:#d3202b;--p:#ff5f9e;--k:#1d1020;--w:#fffaf0}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -26,7 +26,7 @@ h1,h2,.d{font-family:"Gemunu Libre","Yaldevi","Noto Sans Sinhala",sans-serif;fon
 #keys{font-size:15px;display:flex;flex-wrap:wrap;gap:4px 16px;max-width:760px}kbd{font:700 14px/1.3 system-ui;background:var(--w);color:var(--k);border-radius:5px;padding:1px 7px}
 </style>
 <div id="title"><div><h1>තට්ටම් බණ්ඩා</h1><h2>අනුරාධපුර කලබලය</h2><p>එක රැයකින් මුළු නගරයේම තට්ටම් ඉදිමිලා. එක මනුස්සයෙකුට විතරක් පියාඹන්න පුළුවන්. කොටස් විස්සක විහිළු ත්‍රිලර් කතාවක්.</p></div>
-<div><p style="margin:0 0 6px">ඔයා කවුද?</p><div class="row" id="who"></div><div class="row" style="margin:14px 0"><button id="play" disabled>නගරය හදනවා…</button><button id="fresh" hidden>මුල ඉඳන්</button></div>
+<div><p style="margin:0 0 6px">ඔයා කවුද?</p><div class="row" id="who"></div><div class="row" style="margin:14px 0"><button id="play" disabled>නගරය හදනවා…</button><button id="fresh" hidden>මුල ඉඳන්</button><button class="rude" style="background:var(--w)"></button></div><p style="margin:0 0 10px;font-size:15px">වැඩිහිටි අයට: කළු විහිළු සහ නරක වචන තියෙනවා. ඕනෙ නම් ඕෆ් කරන්න.</p>
 <div id="keys"></div></div></div>
 <style>
 .hud{position:absolute;z-index:3;pointer-events:none}
@@ -65,15 +65,17 @@ input[type=range]{width:100%;height:40px;accent-color:#d3202b}
 <div id="say" hidden><canvas width="168" height="168"></canvas><h2></h2><p></p><div class="row"></div></div>
 <div id="phone" class="win" hidden><div><h2>ෆෝන් එක</h2><div id="pl"></div><button data-x>වහන්න</button></div></div>
 <div id="mapw" class="win" hidden><div><h2>අනුරාධපුර සිතියම</h2><canvas id="mapc" width="1200" height="1100"></canvas><div class="row" style="margin:8px 0"><button id="mzi" aria-label="ළං කරන්න">+</button><button id="mzo" aria-label="ඈත් කරන්න">−</button><button id="mza">මුළු නගරය</button></div><p style="margin:6px 0">ඇදලා බලන්න. තැනක් එබුවම බස් එකෙන් එතනට: රු. 50යි.</p><button data-x>වහන්න</button></div></div>
-<div id="pm" class="win" hidden><div><h2>සැකසුම්</h2><label for="bs">තට්ටම් ප්‍රමාණය</label><input type="range" id="bs" min="0.4" max="2.2" step="0.1" value="1"><div class="row"><button id="snd">ශබ්දය: ඔන්</button><button id="gfx">ගුණත්වය: ඉහළ</button></div><p id="k2"></p><p style="font-size:14px">සිතියම © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. කතාවේ චරිත සහ සිද්ධි සියල්ල මනඃකල්පිතයි. බෝඩ් වල නම් සිතියමෙන් ගත්තේ; ඒ ආයතන මේ ගේම් එකට සම්බන්ධ නෑ. බිමේ උස් පහත් SRTM චන්ද්‍රිකා දත්ත වලින් (දෙගුණයකටත් වඩා උස් කරලා). මිනිස්සුන්ගේ හැඩ <a href="http://www.makehumancommunity.org">MakeHuman</a> (CC0). හඬ ElevenLabs AI. පාර අයිනේ කඩ, සත්තු, කොඩි ගේම් එකෙන් එකතු කරපුවා.</p><button data-x>සෙල්ලමට ආපහු</button></div></div>
+<div id="pm" class="win" hidden><div><h2>සැකසුම්</h2><label for="bs">තට්ටම් ප්‍රමාණය</label><input type="range" id="bs" min="0.4" max="2.4" step="0.1" value="1.4"><div class="row"><button class="rude"></button><button id="snd">ශබ්දය: ඔන්</button><button id="gfx">ගුණත්වය: ඉහළ</button></div><p id="k2"></p><p style="font-size:14px">සිතියම © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. කතාවේ චරිත සහ සිද්ධි සියල්ල මනඃකල්පිතයි. බෝඩ් වල නම් සිතියමෙන් ගත්තේ; ඒ ආයතන මේ ගේම් එකට සම්බන්ධ නෑ. බිමේ උස් පහත් SRTM චන්ද්‍රිකා දත්ත වලින් (දෙගුණයකටත් වඩා උස් කරලා). මිනිස්සුන්ගේ හැඩ <a href="http://www.makehumancommunity.org">MakeHuman</a> (CC0). හඬ සහ සින්දු ElevenLabs AI: සින්දු හතරම මේ ගේම් එකට අලුතෙන් හැදුවේ. බෝඩ් වල පාට සහ පින්තූර අපේ, ලාංඡන නෙවෙයි. ලොකු දැන්වීම් බොරු. පාර අයිනේ කඩ, සත්තු, කොඩි ගේම් එකෙන් එකතු කරපුවා.</p><button data-x>සෙල්ලමට ආපහු</button></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script src="data.js"></script>
+<script src="rude.js"></script>
 <script src="world.js"></script>
 <script src="land.js"></script>
 <script src="people.js"></script>
 <script src="animals.js"></script>
 <script src="life.js"></script>
+<script src="boards.js"></script>
 <script src="light.js"></script>
 <script src="sound.js"></script>
 <script src="game.js"></script>

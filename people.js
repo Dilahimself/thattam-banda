@@ -55,7 +55,7 @@ function pose(p, sp, dt, mode, t) {
   p.jaw += (p.voice - p.jaw) * Math.min(1, dt * 22); B.jaw.rotation.x = p.jaw * .2; p.blink -= dt; if (p.blink < -.14) p.blink = rnd(1.6, 5); B.lid.rotation.x = p.blink < 0 ? .42 * Math.sin(-p.blink / .14 * Math.PI) : 0;
   // jelly spring
   const gy = p.g.position.y + b.position.y, a = clamp((gy - p.py) / Math.max(dt, .004), -14, 14); p.py = gy; p.bv += ((-p.by) * 210 - p.bv * 7 - a * 2.2) * dt + Math.abs(s) * A * sp * dt * 1.5 * (s > 0 ? 1 : -1); p.by = clamp(p.by + p.bv * dt, -.3, .3);
-  const z = (.62 + BUTT * .5) * (mode === 'glide' ? 1.25 : 1); B.butt.scale.set(z * (1 - p.by * .5), z * (1 + p.by * .8), z * (1.06 - p.by * .4)); B.butt.position.y = p.b0y ?? (p.b0y = B.butt.position.y); B.butt.position.y += p.by * .1; B.butt.rotation.z = Math.sin(p.ph) * .12 * A;
+  const z = (.35 + BUTT * .75) * (mode === 'glide' ? 1.25 : 1); B.butt.scale.set(z * (1 - p.by * .5), z * (1 + p.by * .8), z * (1.06 - p.by * .4)); B.butt.position.y = p.b0y ?? (p.b0y = B.butt.position.y); B.butt.position.y += p.by * .1; B.butt.rotation.z = Math.sin(p.ph) * .12 * A;
   _pv.set(p.g.position.x, 0, p.g.position.z); const d = Math.hypot(cam.position.x - _pv.x, cam.position.z - _pv.z); if (p.g.parent === scene) { const far = d > (touch ? 9 : 17) * (62 / cam.fov); if (far !== p.far) { p.far = far; lodP(p, far); } }
 }
 const _pv = new T.Vector3;
