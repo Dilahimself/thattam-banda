@@ -20,6 +20,8 @@ const SND = (() => {
     // the vehicle radio: one song or announcement at a time, through a small tinny speaker
     tune(n, end) { this.untune(); if (!ac) return; if (!rg) { rg = ac.createGain(); rg.gain.value = 0; const h = ac.createBiquadFilter(), p = ac.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = 95; p.type = 'peaking'; p.frequency.value = 1900; p.gain.value = 3; rg.connect(h).connect(p).connect(out); } const k = ++rk; load(n).then(b => { if (k !== rk) return; if (!b) return setTimeout(() => k === rk && end(), 2500); rs = src(b, 1, 1, rg); rn = n; rs.s.onended = () => { if (k === rk) { rs = null; free(n); end(); } }; }); },
     untune() { rk++; if (rs) { try { rs.s.stop(); } catch (e) { } rs = null; free(rn); } }, volume(v) { if (rg) rg.gain.setTargetAtTime(on ? v : 0, ac.currentTime, .25); }, get song() { return rs ? rn : ''; },
+    // a sound worked out by a formula instead of a file
+    make(n, sec, f) { if (!ac) return false; const b = ac.createBuffer(1, Math.ceil(sec * 24000), 24000), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = f(i / 24000); buf[n] = b; return true; },
     ready(id) { if (ac) load(id); }, hush() { tk++; if (cur) { try { cur.s.stop(); } catch (e) { } cur = null; } }, get talking() { return !!cur; },
     level() { if (!cur || !ana) return 0; ana.getByteTimeDomainData(lv); let m = 0; for (let i = 0; i < 256; i += 2) m = Math.max(m, Math.abs(lv[i] - 128)); return clamp((m - 4) / 110, 0, 1); }
   };

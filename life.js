@@ -84,4 +84,4 @@ function updBeasts(dt, P, t, holy) {
   }
 }
 // kicked by a bottom: they bounce away, nobody is hurt
-function bounceBeast(b, a) { if (b.an.wing) return; b.up = 5; b.y = .05; b.run = 2.5; b.a = a; SND.at(b.k, b, .7, rnd(1, 1.3)); b.an.voice = 1; }
+function bounceBeast(b, a) { if (b.an.wing) return; if (b.loot) FUN?.loot(b); b.up = 5; b.y = .05; b.run = 2.5; b.a = a; SND.at(b.k, b, .7, rnd(1, 1.3)); b.an.voice = 1; }
