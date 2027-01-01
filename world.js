@@ -314,11 +314,11 @@ function facade(q, r) {
   const x = lerp(p[0], s[0], t), z = lerp(p[1], s[1], t); q.f = { x: x + nx * .2, y, z: z + nz * .2, a: Math.atan2(nx, nz), w }; q.sx = x + nx * 1.5; q.sz = z + nz * 1.5;
 }
 
-const TOT = 8200000;
+const TOT = 9900000;
 async function loadWorld(prog) {
   let dn = 0; const get = async f => { const r = await fetch(f); if (!r.ok) throw Error(f); const rd = r.body.getReader(), ch = []; for (; ;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); dn += value.length; prog(Math.min(80, dn / TOT * 80)); } return JSON.parse(await new Blob(ch).text()); }, tick = p => { prog(p); return new Promise(r => setTimeout(r, 15)); };
   const bin = async (f, k) => { const r = await fetch(f); if (!r.ok) throw Error(f); const b = await r.blob(); dn += b.size * k; prog(Math.min(80, dn / TOT * 80)); return b; }, pic = b => createImageBitmap(b, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-  const [[a, l, p, b, dt, an], hm, pb, pt] = await Promise.all([Promise.all(['areas.json', 'lines.json', 'places.json', 'buildings.json', 'detail.json', 'animals.json'].map(get)), bin('height.png', 1).then(pic), bin('people.bin', 1).then(b => new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), bin('people.webp', 1).then(pic)]); ANI = an; loadLand(hm); await loadPeople(pb, pt);
+  const [[a, l, p, b, dt, an], hm, pb, pt] = await Promise.all([Promise.all(['areas.json', 'lines.json', 'places.json', 'buildings.json', 'detail.json', 'animals.json'].map(get)), bin('height.png', 1).then(pic), bin('people.json', 1).then(b => b.text()).then(t => new Response(new Blob([b64(JSON.parse(t).gz)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), bin('people.webp', 1).then(pic)]); ANI = an; loadLand(hm); await loadPeople(pb, pt);
   AR = a.map(([k, , ...r]) => ({ k, r: r.map(q => dec(q, 0)) })); LN = l.map(q => ({ k: q[0], n: q[1], c: dec(q, 2) })); for (const i of dt[0]) LN[i].dirt = 1; for (const i of dt[1]) LN[i].one = 1; await tick(83);
   for (const q of LN) if (q.k < 7) { let o = 0; for (let i = 1; i < q.c.length; i++) { const s = { a: q.c[i - 1], b: q.c[i], k: q.k, n: q.n, o, q }, d = Math.hypot(s.b[0] - s.a[0], s.b[1] - s.a[1]); if (d < .05) continue; o += d; const ks = new Set; for (let t = 0; t <= d; t += 20) ks.add(key(lerp(s.a[0], s.b[0], t / d), lerp(s.a[1], s.b[1], t / d), 50)); ks.add(key(...s.b, 50)); for (const k of ks) hash(SEG, k, s); } }
   graph(LN.filter(q => q.k < 6), Nn, Ge); for (const i of biggest(Ge)) hash(NH, key(...Nn[i], 100), i); graph(LN.filter(q => q.k === 7), Rn, Rg); masks(); await tick(88);

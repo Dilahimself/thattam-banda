@@ -1,4 +1,4 @@
-// Realistic people: body, clothes, hair and skeleton, put together from people.bin and people.webp
+// Realistic people: body, clothes, hair and skeleton, put together from people.json and people.webp
 const BN = ['hips', 'spine', 'chest', 'neck', 'head', 'jaw', 'lid', 'butt', 'uaL', 'faL', 'haL', 'uaR', 'faR', 'haR', 'thL', 'shL', 'ftL', 'thR', 'shR', 'ftR'], BP = [-1, 0, 1, 2, 3, 4, 4, 0, 2, 8, 9, 2, 11, 12, 0, 14, 15, 0, 17, 18];
 let PPL = null, pplTex = null; const pgc = new Map;
 async function loadPeople(buf, img) { const dv = new DataView(buf), n = dv.getUint32(0, true), o = 4 + n; PPL = { m: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)).replace(/\0+$/, '')), b: buf, o: o + (4 - o % 4) % 4 }; pplTex = new T.Texture(img); pplTex.flipY = false; pplTex.colorSpace = T.SRGBColorSpace; pplTex.anisotropy = touch ? 2 : 8; pplTex.generateMipmaps = true; pplTex.minFilter = T.LinearMipmapLinearFilter; pplTex.needsUpdate = true; }

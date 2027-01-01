@@ -22,7 +22,7 @@ python3 -m http.server 8000
 - `data.js`: කතාව, දෙබස්, තැන්, රස්සා
 - `world.js`: නගරය, ගස්, වාහන
 - `land.js`, `height.png`: උස් පහත් බිම
-- `people.js`, `people.bin`, `people.webp`: මිනිස්සු, ඇඳුම්, චලන
+- `people.js`, `people.json`, `people.webp`: මිනිස්සු, ඇඳුම්, චලන
 - `animals.js`, `animals.json`: බල්ලෝ, පූසෝ, රිළවු, හරක්, කුරුල්ලෝ
 - `life.js`: පාර අයිනේ කඩ, බස් නැවතුම්, විදුලි රැහැන්, කොඩි
 - `sound.js`, `audio/` (කොටස් අනුව එකතු කරපු mp3, `index.json` එකේ තැන්): හඬ කැවීම, එන්ජින්, සත්තු ශබ්ද
