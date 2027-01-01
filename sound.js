@@ -1,7 +1,9 @@
 // Real recorded sounds, engines that follow the speed, and the dubbed voices
 const SND = (() => {
   let ac = null, out = null, vo = null, ana = null; const buf = {}, wait = {}, loops = {}; let on = true, ear = { x: 0, z: 0, yaw: 0 };
-  const load = n => buf[n] ? Promise.resolve(buf[n]) : wait[n] || (wait[n] = fetch('audio/' + n + '.mp3').then(r => { if (!r.ok) throw Error(n); return r.arrayBuffer(); }).then(b => ac.decodeAudioData(b)).then(b => { buf[n] = b; delete wait[n]; return b; }).catch(e => { delete wait[n]; return null; }));
+  // audio/<pack>.mp3 holds many short mp3 clips one after the other; audio/index.json says where each one starts
+  const packs = {}; let idx = null; const pack = k => packs[k] || (packs[k] = fetch('audio/' + k + '.mp3').then(r => { if (!r.ok) throw Error(k); return r.arrayBuffer(); }).catch(e => { delete packs[k]; throw e; }));
+  const load = n => buf[n] ? Promise.resolve(buf[n]) : wait[n] || (wait[n] = (idx || (idx = fetch('audio/index.json').then(r => r.json()))).then(x => { const q = x[n]; if (!q) throw Error(n); return pack(q[0]).then(b => b.slice(q[1], q[1] + q[2])); }).then(b => ac.decodeAudioData(b)).then(b => { buf[n] = b; delete wait[n]; return b; }).catch(e => { delete wait[n]; return null; }));
   const src = (b, v, rate, dest, loop) => { const s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = !!loop; s.playbackRate.value = rate; g.gain.value = v; s.connect(g).connect(dest); s.start(); return { s, g }; };
   const pan = (o, v) => { const dx = o.x - ear.x, dz = o.z - ear.z, d = Math.hypot(dx, dz), p = ac.createStereoPanner ? ac.createStereoPanner() : null; if (p) { p.pan.value = clamp(-(dx * Math.cos(ear.yaw) - dz * Math.sin(ear.yaw)) / (d + 3), -.85, .85); p.connect(out); } return [v / (1 + d * d / 90), p || out]; };
   let cur = null, lv = new Uint8Array(256), tk = 0;
