@@ -14,13 +14,109 @@ const SIGHTS = [
 
 const PL = {
   home: [8.3360, 80.4113], tea: [8.3346, 80.4110], town: [8.3244, 80.4050], hosp: [8.3258, 80.4134], lake: [8.3180, 80.4028], store: [8.3422, 80.4102], market: [8.3415, 80.4120],
-  station: [8.3444, 80.4108], police: [8.3295, 80.4074], bus: [8.3231, 80.4024], ctb: [8.3407, 80.4147], bund: [8.3330, 80.4182], tissa: [8.3340, 80.3868], paddy: [8.3219, 80.3887],
+  station: [8.3444, 80.4108], dss: [8.3295, 80.4074], bus: [8.3231, 80.4024], ctb: [8.3407, 80.4147], bund: [8.3330, 80.4182], tissa: [8.3340, 80.3868], paddy: [8.3219, 80.3887],
   clock: [8.3372, 80.4114], stadium: [8.3301, 80.4109], postoff: [8.3330, 80.4104]
 };
 const TRAVEL = [['අලුත් නගරය', PL.town], ['මාකට් එක', PL.market], ['දුම්රිය පළ', PL.station], ['මහ රෝහල', PL.hosp], ['නුවර වැව', PL.bund], ['තිසා වැව', PL.tissa], ['රුවන්වැලි සෑය', [8.3482, 80.3980]], ['අභයගිරිය', [8.3693, 80.3956]], ['ඉසුරුමුණිය', [8.3355, 80.3909]], ['මිහින්තලේ පාර', [8.3545, 80.4250]]];
 
-const ROADS = [[/Maithripala/, 'මෛත්‍රීපාල සේනානායක මාවත'], [/D\. ?S\. Sena/, 'ඩී. එස්. සේනානායක මාවත'], [/Dharmapala/, 'අනගාරික ධර්මපාල මාවත'], [/Harischandra/, 'හරිශ්චන්ද්‍ර මාවත'], [/Jayanthi/, 'ජයන්ති මාවත'], [/Bandaranaike/, 'බණ්ඩාරනායක මාවත'], [/Maha Bodhi/, 'ශ්‍රී මහා බෝධි මාවත'], [/Old Puttalam/, 'පරණ පුත්තලම පාර'], [/Puttalam/, 'පුත්තලම පාර'], [/Jaffna/, 'යාපනය පාර'], [/Mihintale/, 'මිහින්තලේ පාර'], [/Kurunegala/, 'කුරුණෑගල පාර'], [/Kandy/, 'නුවර පාර'], [/Nanadana/, 'නන්දන මාවත'], [/Saliya/, 'සාලිය මාවත'], [/Rewatha/, 'ශ්‍රී රේවත මාවත'], [/Bharathindra/, 'ශ්‍රී භාරතීන්ද්‍ර මාවත'], [/Sangamitta/, 'සංඝමිත්තා මාවත'], [/Dakanu/, 'දකුණු දාගැබ මාවත'], [/Buddhagaya/, 'බුද්ධගයා මාවත'], [/Bulankulama/, 'බුලංකුලම දිසාව මාවත'], [/Freeman/, 'ෆ්‍රීමන් මාවත'], [/Anula/, 'අනුලා මාවත'], [/Abhaya/, 'අභය වැව පාර'], [/Circular/, 'වට වන්දනා පාර'], [/Trincomalee/, 'ත්‍රිකුණාමලය පාර'], [/Airport/, 'ගුවන් තොටුපල පාර'], [/Thuparamaya/, 'ථූපාරාම මාවත'], [/Lankaramaya/, 'ලංකාරාම පාර'], [/Malwatu/, 'මල්වතු ඔය පාර'], [/Mihindu/, 'මිහිඳු මාවත'], [/Station|Railway Place/, 'දුම්රිය පළ පාර'], [/Nivatt?hakachethiya/, 'නිවත්තක චේතිය මාවත'], [/Saranankara|Vessagiriya/, 'වෙස්සගිරි පාර'], [/Ratnayake/, 'කේ. බී. රත්නායක මාවත'], [/Roundabout| RB/, 'වටරවුම']];
-const roadName = n => { for (const r of ROADS) if (r[0].test(n)) return r[1]; return n; };
+// Every road and lane name on the real map, with its Sinhala reading
+const ROADS = {"Outer Circular Road": "පිටත වටරවුම් පාර",
+ "Airport Road": "ගුවන් තොටුපල පාර",
+ "Kurunegala Road": "කුරුණෑගල පාර",
+ "Jayanthi Mawatha": "ජයන්ති මාවත",
+ "Old Puttalam Road": "පරණ පුත්තලම පාර",
+ "Jaffna Road": "යාපනය පාර",
+ "Maithripala Senanayake Mawatha": "මෛත්‍රීපාල සේනානායක මාවත",
+ "New Kandy Road": "අලුත් නුවර පාර",
+ "Mihintale Road": "මිහින්තලේ පාර",
+ "Thuparamaya Mawatha": "ථූපාරාම මාවත",
+ "Bandaranaike Mawatha": "බණ්ඩාරනායක මාවත",
+ "D. S. Senanayake Mawatha": "ඩී. එස්. සේනානායක මාවත",
+ "Puttalam Road": "පුත්තලම පාර",
+ "Saliya Mawatha": "සාලිය මාවත",
+ "Visaka Mawatha": "විශාකා මාවත",
+ "Harischandra Mawatha": "හරිශ්චන්ද්‍ර මාවත",
+ "Kuttampokuna - Galpalama Road": "කුට්ටම්පොකුණ ගල්පාලම පාර",
+ "Buddhagaya Mawatha": "බුද්ධගයා මාවත",
+ "K. B. Ratnayake Mawatha": "කේ. බී. රත්නායක මාවත",
+ "Bulankulama Tank Road": "බුලංකුලම වැව පාර",
+ "Sangamitta Mawatha": "සංඝමිත්තා මාවත",
+ "Nivatthakachethiya Mawatha": "නිවත්තක චේතිය මාවත",
+ "Lenin Mawatha": "ලෙනින් මාවත",
+ "Bulankulama Disawa Mawatha": "බුලංකුලම දිසාව මාවත",
+ "Anagarika Dharmapala Mawatha": "අනගාරික ධර්මපාල මාවත",
+ "Halpanu Ela Left Bank Road": "හල්පානු ඇළ වම් ඉවුරු පාර",
+ "Gambirigaswewa Road": "ගම්බිරිගස්වැව පාර",
+ "Thimbirikadawala Road": "තිඹිරිකඩවල පාර",
+ "Old Trincomalee Road": "පරණ ත්‍රිකුණාමල පාර",
+ "Freeman Mawatha": "ෆ්‍රීමන් මාවත",
+ "Weherabendagala Road": "වෙහෙරබැන්දගල පාර",
+ "Kandy Road": "නුවර පාර",
+ "Lankaramaya Road": "ලංකාරාම පාර",
+ "Lake Road": "වැව පාර",
+ "Sri Maha Bodhi Mawatha": "ශ්‍රී මහා බෝධි මාවත",
+ "Arippu Road": "අරිප්පු පාර",
+ "Ellakkattuwa Road": "ඇල්ලක්කට්ටුව පාර",
+ "Mihindu Mawatha": "මිහිඳු මාවත",
+ "Anula Mawatha": "අනුලා මාවත",
+ "Parakum Mawatha": "පැරකුම් මාවත",
+ "Sri Bharathindra Mawatha": "ශ්‍රී භාරතීන්ද්‍ර මාවත",
+ "Meththa Mawatha": "මෙත්තා මාවත",
+ "Kashyapa Mawatha": "කාශ්‍යප මාවත",
+ "Darmaraja Mawatha": "ධර්මරාජ මාවත",
+ "Kamkaru Mawatha": "කම්කරු මාවත",
+ "Nanadana Mawatha": "නන්දන මාවත",
+ "Malwatu Oya Left Bank Road": "මල්වතු ඔය වම් ඉවුරු පාර",
+ "Nuwarawewa Bund Road": "නුවර වැව් බැම්ම පාර",
+ "Nachchaduwa road": "නාච්චදූව පාර",
+ "Sri Maha Bodhi Circular Road": "ශ්‍රී මහා බෝධි වට පාර",
+ "Wewa Road": "වැව පාර",
+ "Sri Deepananda Mawatha": "ශ්‍රී දීපානන්ද මාවත",
+ "Swarnamali Mawatha": "ස්වර්ණමාලි මාවත",
+ "swarnamali road": "ස්වර්ණමාලි පාර",
+ "Sangabo Mawatha": "සඟබෝ මාවත",
+ "Dakanu Dagoba Mawatha": "දකුණු දාගැබ මාවත",
+ "Ranawiru Lakshitha Anuradha Mawatha": "රණවිරු ලක්ෂිත අනුරාධ මාවත",
+ "Godage Mawatha": "ගොඩගේ මාවත",
+ "Weerasekararama Mawatha": "වීරසේකරාරාම මාවත",
+ "Unagaswewa Road": "උණගස්වැව පාර",
+ "Anuradhapura-Trincomalee Road": "අනුරාධපුර ත්‍රිකුණාමල පාර",
+ "New Road": "අලුත් පාර",
+ "Rathanasara mawatha": "රතනසාර මාවත",
+ "Martin Wickramasinghe Mawatha": "මාර්ටින් වික්‍රමසිංහ මාවත",
+ "Vilachchi Rd.": "විලච්චි පාර",
+ "Villachchi Road": "විලච්චි පාර",
+ "Railway Place": "දුම්රිය පෙදෙස",
+ "Jail Road": "බන්ධනාගාර පාර",
+ "Nuwarawewa Rd,": "නුවර වැව පාර",
+ "Abhayawewa Road": "අභය වැව පාර",
+ "Purahala Pedesa 3 Lane": "පුරහල පෙදෙස 3 පටුමග",
+ "Baswakkulama Road": "බසවක්කුලම පාර",
+ "Mosque Road": "පල්ලිය පාර",
+ "Sri Saranankara Sangarakkitha Mawatha": "ශ්‍රී සරණංකර සංඝරක්ඛිත මාවත",
+ "Sri Saranankara Sangarakkhitha Mawatha": "ශ්‍රී සරණංකර සංඝරක්ඛිත මාවත",
+ "In front of Water tank road": "වතුර ටැංකිය ඉදිරිපිට පාර",
+ "Eksath Lane": "එක්සත් පටුමග",
+ "Sri Rewatha Mawatha": "ශ්‍රී රේවත මාවත",
+ "Railway Station Road": "දුම්රිය පළ පාර",
+ "Vata Wandana Road": "වට වන්දනා පාර",
+ "Old Watawandana Road": "පරණ වට වන්දනා පාර",
+ "Anuradhapura Road": "අනුරාධපුර පාර",
+ "Karuna Mawatha": "කරුණා මාවත",
+ "Upekka Mawatha": "උපේක්ෂා මාවත",
+ "Muditha Mawatha": "මුදිතා මාවත",
+ "Police Roundabout": "පොලිස් වටරවුම",
+ "Thammannakulama Road": "තම්මැන්නාකුලම පාර",
+ "Ayurveda Roundabout": "ආයුර්වේද වටරවුම",
+ "Provincial Council RB": "පළාත් සභා වටරවුම",
+ "Hospital Roundabout": "රෝහල වටරවුම",
+ "Sri Maha Bodhi Access Road": "ශ්‍රී මහා බෝධි පිවිසුම් පාර",
+ "Buddha Jayanthi RB": "බුද්ධ ජයන්ති වටරවුම",
+ "Lion Pillar Roundabout": "සිංහ කුළුණ වටරවුම",
+ "Bank of Ceylon RB": "ලංකා බැංකු වටරවුම",
+ "Dahaiyagama Jct.": "දහයියාගම හන්දිය",
+ "Freeman Mawatha Roundabout": "ෆ්‍රීමන් මාවත වටරවුම"};
+const roadName = n => { if (!n) return ''; const b = n.replace(/\s*\(.*\)/, ''); if (ROADS[b]) return ROADS[b]; const m = b.match(/^(?:lane? ?|lan)(\d+)$/i) || b.match(/^(\d+)(?:st|nd|rd|th) lane$/i); if (m) return m[1] + ' වන පටුමග'; const q = b.match(/^(\d+) Street$/); return q ? q[1] + ' වන වීදිය' : ''; };
 
 const TYPE = { supermarket: 'සුපර් මාකට්', 'hardware shop': 'හාඩ්වෙයාර්', 'clothes shop': 'රෙදි කඩේ', 'small shop': 'සිල්ලර කඩේ', bakery: 'බේකරිය', bookshop: 'පොත් කඩේ', 'phone shop': 'ෆෝන් කඩේ', market: 'පොළ', restaurant: 'ආප්ප කොත්තු', cafe: 'කෝපි කඩේ', 'fast food': 'කෑම කඩේ', 'ice cream': 'අයිස්ක්‍රීම්', hotel: 'හෝටලය', 'guest house': 'නවාතැන', hostel: 'නවාතැන', motel: 'නවාතැන', resort: 'නිවාඩු නිකේතනය', bank: 'බැංකුව', atm: 'ATM', 'fuel station': 'පෙට්‍රල් ෂෙඩ්', 'bus station': 'බස් නැවතුම', 'railway station': 'දුම්රිය පළ', hospital: 'රෝහල', clinic: 'සායනය', doctors: 'දොස්තර', pharmacy: 'ෆාමසිය', school: 'විද්‍යාලය', police: 'පොලිසිය', 'post office': 'තැපැල් කන්තෝරුව', library: 'පුස්තකාලය', museum: 'කෞතුකාගාරය', jewelry: 'රන් කඩේ', greengrocer: 'එළවළු කඩේ' };
 const KIND = { shop: 'කඩේ', food: 'කෑම කඩේ', stay: 'නවාතැන', health: 'සෞඛ්‍ය සේවා', learn: 'අධ්‍යාපන ආයතනය', service: 'කාර්යාලය', worship: 'පූජනීය ස්ථානය', see: 'පුරාවිද්‍යා ස්ථානය', park: 'උද්‍යානය', move: 'වාහන නැවතුම' };
@@ -30,7 +126,6 @@ const CAST = {
   K: ['කුසුම් අක්කා', { skin: '#9c6239', top: '#ff5f9e', low: '#6a2c91', hair: '#1a0f0a', bun: 1, fem: 1 }],
   D: ['ඩොක්ටර් පිස්සුදේව', { skin: '#7d4a2b', top: '#ffffff', low: '#cfd8dc', hair: '#e8e8e8', glass: 1, mous: 1 }],
   M: ['බඩේ මුදලාලි', { skin: '#74431f', top: '#fff3c4', low: '#7c1f1f', hair: '#15100c', mous: 1, belly: 1, gold: 1 }],
-  S: ['ඉන්ස්පෙක්ටර් සිල්වා', { skin: '#85512e', top: '#b59a5b', low: '#8a7340', hair: '#120c08', cap: '#5b4a24', mous: 1 }],
   C: ['කොන්දොස්තර සිරා', { skin: '#8a5431', top: '#3aa7e0', low: '#3b3b3b', hair: '#1b120c', cap: '#d3202b' }]
 };
 const HEROES = [['B', 'තට්ටම් බණ්ඩා'], ['K2', 'සුදු මැණිකා'], ['J', 'ජිම් සිරිපාල']];
@@ -46,7 +141,7 @@ CAST.J = ['ජිම් සිරිපාල', { skin: '#6f4023', top: '#2b2b2b
 const LINES = {
   walk: ['ඉස්සර මටත් කලිසම් හරි ගියා!', 'අන්න තට්ටම් බණ්ඩා! වීරයා!', 'අනේ මගේ කලිසම!', 'තට්ටම නිසා පුටුවට එන්න බෑ!', 'බලාගෙන යනවා ඕයි!', 'කැවුම් කාලා වෙච්ච දෙයක් මේ!', 'බස් එකේ සීට් දෙකක් ඕන මට!', 'අද හරි රස්නෙයි නේ!', 'කොහෙද යන්නේ මල්ලියේ?', 'තේ එකක් බොමු ද?'],
   hit: ['අම්මෝ මගේ තට්ටම!', 'බොයින්ග්!', 'ඇයි බං මට?', 'ඕයි! ඇස් පේන්නේ නැද්ද?', 'මම පියාඹනවා!', 'තට්ටම බේරුණා, පණත් බේරුණා!'],
-  rob: ['හොරෙක්! හොරෙක්!', 'මගේ පර්ස් එක!', 'පොලිසියට කියනවා!'], jack: ['මගේ වාහනේ දීපං!', 'ඒක ලීසින් ඕයි!', 'අඩෝ! තෙල් නෑ ඕකේ!'], cop: ['නවතිනවා!', 'අල්ලගනින් ඌව!', 'තට්ටම පේනවා, උඹට හැංගෙන්න බෑ!'],
+  rob: ['හොරෙක්! හොරෙක්!', 'මගේ පර්ස් එක!', 'ඔයාගේ ආච්චිට කියනවා!'], jack: ['මගේ වාහනේ දීපං!', 'ඒක ලීසින් ඕයි!', 'අඩෝ! තෙල් නෑ ඕකේ!'],
   dance: ['ආ… බයිලා බයිලා!', 'පට්ට නැටුම!', 'තට්ටම හෙල්ලෙන හැටි!'], cow: ['මූූූ…']
 };
 
@@ -82,7 +177,7 @@ const STORY = [
   // ---- 5 ----
   { act: 2, t: 'ආච්චිගේ අත් අකුරු', at: PL.market, who: 'K', s: [
     { day: .9 }, { wx: 'clear' }, { say: [['K', 'මුදලාලිගේ ගබඩාව අර පැත්තේ. තෙල් බැරල් තුනක් ගේන්න. හෙමින්! හොරකමක් නෙවෙයි මේක. සාක්කි ණයට ගැනීමක්.'], ['B', 'නඩුවේදීත් ඔහොම කියන්නද?']] },
-    { get: 'oil', n: 3, near: PL.store, r: 70, txt: 'රෑ ගබඩාවෙන් තෙල් බැරල් ගන්න', star: 1 }, { go: PL.tea, txt: 'බැරල් ටික තේ කඩේට ගේන්න' },
+    { get: 'oil', n: 3, near: PL.store, r: 70, txt: 'රෑ ගබඩාවෙන් තෙල් බැරල් ගන්න' }, { go: PL.tea, txt: 'බැරල් ටික තේ කඩේට ගේන්න' },
     { say: [['B', 'අක්කේ… මේ බැරල් එක ඇතුළේ කොළයක් තියෙනවා. කැවුම් වට්ටෝරුවක්. «හිත පිරෙන කැවුම්. රන් නෙළුම් තුනයි, කිතුල් පැණියි, ආදරේ හැන්දකුයි.»'], ['K', '…බණ්ඩා? ඔයා ඇයි අඬන්නේ?'], ['B', 'මේ අකුරු මම දන්නවා. මේ මගේ ආච්චිගේ අත් අකුරු. මම පොඩි කාලේ අතුරුදන් වුණු සෝමා ආච්චිගේ.'], ['N', 'කුසුම් අක්කාගේ අතින් තේ කෝප්පය බිම වැටුණා. ඒත් එයා මුකුත් කිව්වේ නෑ.']] }, { pay: 2000 }] },
   // ---- 6 ----
   { act: 2, t: 'තට්ටම් එක්ස්ප්‍රස්', at: PL.ctb, who: 'C', s: [
@@ -164,7 +259,7 @@ const STORY = [
   { act: 5, t: 'හිත පිරෙන කැවුම්', at: PL.tea, who: 'K', s: [
     { day: .38 }, { wx: 'clear' }, { tint: 1 }, { say: [['K', 'බණ්ඩෝ! කඩේට අලුත් බෝඩ් එකක් දැම්මා. «සෝමා ආච්චිගේ හිත පිරෙන කැවුම්.» දේව තමයි පිඟන් හෝදන්නේ!'], ['B', 'එයා හොඳට හෝදනවද?'], ['K', 'පිඟන් කැඩෙනවා. ඒත් හිනා වෙනවා. හැමෝටම මුල්ම කැවුම් ටික ගිහින් දෙන්න!']] },
     { take: 'tuk', txt: 'ත්‍රීවිල් එකට නගින්න' }, { go: PL.market, txt: 'කැවුම් දෙන්න: මාකට් එක', stop: 1, need: 'tuk' }, { go: PL.station, txt: 'කැවුම් දෙන්න: දුම්රිය පළ', stop: 1, need: 'tuk' }, { go: PL.tea, txt: 'හැමෝම බලාගෙන ඉන්නවා! තේ කඩේට යන්න' },
-    { say: [['A', 'පුතේ, මතකද පොඩි කාලේ ඇහුවා ලොකු වුණාම මොකක්ද වෙන්නේ කියලා?'], ['B', 'මම කිව්වේ «සුපිරි වීරයෙක්» කියලා.'], ['A', 'වුණා නේද. තට්ටමෙන් නෙවෙයි. හිතෙන්.'], ['N', 'ඒ විදිහට අනුරාධපුරය ආයෙත් නිදහසේ හුස්ම ගත්තා. කලිසම් මහන්නෝ විතරක් ටිකක් දුක් වුණා.', V.maha], ['N', 'හැබැයි… එදාම රෑ. මිහින්තලේ පැත්තේ ගමක.', [8.3545, 80.4250, 30]], ['~S', 'හලෝ! බණ්ඩාද? මේ ඉන්ස්පෙක්ටර් සිල්වා. මට උඹව අල්ලන්න නෙවෙයි ගත්තේ… මෙහේ හැමෝගෙම කන් දෙක ඉදිමිලා!'], ['B', 'කන්?! …අක්කේ, මගේ තේ එක තියන්න. මම ආපහු එනවා!']] }, { pay: 20000 }] }
+    { say: [['A', 'පුතේ, මතකද පොඩි කාලේ ඇහුවා ලොකු වුණාම මොකක්ද වෙන්නේ කියලා?'], ['B', 'මම කිව්වේ «සුපිරි වීරයෙක්» කියලා.'], ['A', 'වුණා නේද. තට්ටමෙන් නෙවෙයි. හිතෙන්.'], ['N', 'ඒ විදිහට අනුරාධපුරය ආයෙත් නිදහසේ හුස්ම ගත්තා. කලිසම් මහන්නෝ විතරක් ටිකක් දුක් වුණා.', V.maha], ['N', 'හැබැයි… එදාම රෑ. මිහින්තලේ පැත්තේ ගමක.', [8.3545, 80.4250, 30]], ['~C', 'හලෝ! බණ්ඩෝ? මම සිරා! බස් එක මිහින්තලේට දැම්මා… මචං, මෙහේ හැමෝගෙම කන් දෙක ඉදිමිලා!'], ['B', 'කන්?! …අක්කේ, මගේ තේ එක තියන්න. මම ආපහු එනවා!']] }, { pay: 20000 }] }
 ];
 const JOBS = [['taxi', 'ත්‍රීවිල් හයර්', 'මගීන් ගෙනියන්න. ඉක්මන් වුණොත් ටිප් එකකුත්.'], ['food', 'කොත්තු ඩිලිවරි', 'උණුවෙන් තැන් තුනකට දෙන්න.'], ['fish', 'තිසා වැවේ මාළු', 'පීනලා මාළු හයක් අල්ලන්න.'], ['paddy', 'කුඹුරේ ගොයම්', 'වී මිටි අටක් එකතු කරන්න.'], ['bus', 'බස් ඩ්‍රයිවර්', 'නැවතුම් පහක රවුමක්.']];
 const KEYS = [['W A S D', 'යන්න'], ['Shift', 'සුපිරි දිවීම'], ['Space', 'ඔබාගෙන ඉඳලා අතහරින්න: සුපිරි පිම්ම. අහසේදී: පාවීම'], ['F', 'තට්ටම් පාර. අහසේදී: බිම පෙරළීම'], ['E', 'වාහන, කතා, කෝච්චිය'], ['T', 'හොරකම්'], ['Q', 'කෑම'], ['X', 'නටන්න'], ['C', 'වාඩි වෙන්න'], ['H', 'හෝන්'], ['R', 'රේඩියෝ'], ['P', 'ෆෝන්'], ['M', 'සිතියම']];
